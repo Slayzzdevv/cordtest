@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlayzCord - Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="chat-page">
+    <div class="chat-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SlayzCord</h2>
+                <div class="user-info">
+                    <span id="currentUsername"></span>
+                </div>
+            </div>
+            
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="friends">Amis</button>
+                <button class="tab-btn" data-tab="groups">Groupes</button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="tab-content active" id="friends-tab">
+                    <div class="section-header">
+                        <h3>Mes Amis</h3>
+                        <button class="btn-icon" id="addFriendBtn" title="Ajouter un ami">+</button>
+                    </div>
+                    <div id="friendsList" class="list"></div>
+                </div>
+
+                <div class="tab-content" id="groups-tab">
+                    <div class="section-header">
+                        <h3>Mes Groupes</h3>
+                        <button class="btn-icon" id="createGroupBtn" title="Créer un groupe">+</button>
+                    </div>
+                    <div id="groupsList" class="list"></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <div id="noChatSelected" class="no-chat-selected">
+                <div class="empty-state">
+                    <div class="empty-icon">💬</div>
+                    <h2>Sélectionnez une conversation</h2>
+                    <p>Choisissez un ami ou un groupe pour commencer à chatter</p>
+                    <div class="empty-features">
+                        <div class="feature-item">✨ Chat en temps réel</div>
+                        <div class="feature-item">📞 Appels vocaux</div>
+                        <div class="feature-item">📺 Partage d'écran</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chatArea" class="chat-area hidden">
+                <div class="chat-header">
+                    <h3 id="chatTitle"></h3>
+                    <div class="chat-actions">
+                        <button id="voiceCallBtn" class="btn-secondary" title="Appel vocal" style="display: none;">📞</button>
+                        <button id="screenShareBtn" class="btn-secondary" title="Partager l'écran" style="display: none;">📺</button>
+                    </div>
+                </div>
+                <div id="messagesContainer" class="messages-container"></div>
+                <div class="message-input-container">
+                    <form id="messageForm">
+                        <input type="text" id="messageInput" placeholder="Tapez un message..." autocomplete="off">
+                        <button type="submit" class="btn-send">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="screenShareContainer" class="screen-share-container hidden">
+        <div class="screen-share-header">
+            <h3>Partage d'écran</h3>
+            <button id="stopScreenShare" class="btn-danger">Arrêter</button>
+        </div>
+        <video id="remoteScreen" autoplay playsinline></video>
+    </div>
+
+    <div id="voiceCallContainer" class="voice-call-container hidden">
+        <div class="voice-call-header">
+            <h3 id="voiceCallTitle">Appel en cours</h3>
+            <button id="endCallBtn" class="btn-danger">Raccrocher</button>
+        </div>
+        <div class="voice-call-content">
+            <div class="call-controls">
+                <button id="muteMicBtn" class="btn-control" title="Mute/Unmute Microphone">
+                    <span id="micIcon">🎤</span>
+                </button>
+                <button id="muteAudioBtn" class="btn-control" title="Mute/Unmute Audio">
+                    <span id="audioIcon">🔊</span>
+                </button>
+            </div>
+            <div class="call-status">
+                <p id="callStatus">En appel...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="incomingCallModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Appel entrant</h3>
+            <p id="incomingCallFrom"></p>
+            <div class="modal-actions">
+                <button class="btn-danger" id="rejectCallBtn">Refuser</button>
+                <button class="btn-primary" id="acceptCallBtn">Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/screen.js"></script>
+    <script src="js/voice.js"></script>
+</body>
+</html>
+

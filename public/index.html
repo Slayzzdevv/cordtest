@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlayzCord - Connexion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-background">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-container">
+                <div class="logo-icon">💬</div>
+                <h1 class="logo">SlayzCord</h1>
+            </div>
+            <p class="subtitle">Rejoignez vos amis et commencez à chatter</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span>
+                        Nom d'utilisateur
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" name="username" placeholder="Votre nom d'utilisateur" required autocomplete="off">
+                        <span class="input-focus-line"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span class="btn-text">Se connecter</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+            <div id="errorMessage" class="error-message"></div>
+            <div class="login-footer">
+                <p>Créez votre compte instantanément</p>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
