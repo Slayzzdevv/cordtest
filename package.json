@@ -1,0 +1,18 @@
+{
+  "name": "slayzzcord",
+  "version": "1.0.0",
+  "description": "Application de chat en temps réel sans base de données",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["chat", "realtime", "websocket"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  }
+}
+
